@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FELIX RUSSIA — ДОНАТ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#111318;color:#fff}
+.ov{position:fixed;inset:0;background:radial-gradient(circle at top,#1d222c,#0d0f14);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.box{background:#181c24;border:1px solid #ff2a4b;border-radius:16px;padding:22px;width:100%;max-width:390px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.btn-dl{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff2a4b,#ff5722);cursor:pointer;margin-top:14px;touch-action:manipulation}
+.btn-dl:active{transform:scale(.97)}
+.bar{width:100%;height:14px;background:#090b0f;border-radius:10px;overflow:hidden;margin:14px 0 8px;border:1px solid #2b3240}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#00c853,#69f0ae);transition:width .05s}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#cfd8dc;font-weight:700}
+#donate{display:none;width:100%;height:100%;flex-direction:column;background:radial-gradient(circle at 80% 30%,#232730 0%,#121419 75%)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(12,14,18,.85);border-bottom:1px solid rgba(255,255,255,.08);gap:8px;flex-wrap:wrap}
+.tabs{display:flex;align-items:center;gap:14px;font-weight:900;font-size:13px;letter-spacing:.5px}
+.tab{color:#90a4ae;cursor:pointer;padding:6px 4px;border-bottom:3px solid transparent;touch-action:manipulation}
+.tab.act{color:#fff;border-bottom-color:#ff2a4b}
+.bal-wrap{display:flex;align-items:center;gap:10px}
+.bal{display:flex;align-items:center;gap:6px;background:#1c2029;border:1px solid #323846;border-radius:8px;padding:3px 10px 3px 4px;font-weight:900;font-size:13px}
+.plus{width:22px;height:22px;border-radius:6px;background:#ffb800;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer}
+.plus.r{background:#ff5252;color:#fff}
+.exit-btn{width:34px;height:34px;border-radius:8px;background:#d32f2f;border:none;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.sec{flex:1;overflow-y:auto;padding:10px 14px 24px;display:none}
+.sec.act{display:block}
+.bp-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.bp-title{display:flex;align-items:center;gap:10px}
+.bp-ico{width:38px;height:38px;border-radius:50%;background:#ff2a4b;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 12px rgba(255,42,75,.6)}
+.bp-prog{display:flex;align-items:center;gap:8px}
+.xp-bar{width:170px;height:22px;background:#1a1e26;border:1px solid #374151;border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.xp-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffb800,#ff6d00);width:0%;z-index:0}
+.xp-txt{position:relative;z-index:1}
+.lvl-hex{width:32px;height:32px;border-radius:50%;background:#262b36;border:2px solid #ffb800;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.bp-btn{background:#232834;border:1px solid #455a64;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}
+.bp-board{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.bp-left{min-width:130px;display:flex;flex-direction:column;gap:8px}
+.pass-card{flex:1;border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pass-card.prem{background:linear-gradient(180deg,#5c4918,#262012);border:1.5px solid #ffb800}
+.pass-card.std{background:linear-gradient(180deg,#2d3340,#181c24);border:1.5px solid #546e7a}
+.pass-btn{margin-top:6px;padding:5px 12px;border:none;border-radius:6px;font-weight:900;font-size:11px;cursor:pointer;background:#00c853;color:#fff}
+.pass-btn.off{background:#263238;color:#80cbc4}
+.bp-track{display:flex;flex-direction:column;gap:8px}
+.row-cards{display:flex;gap:8px}
+.rew{width:108px;min-width:108px;height:112px;border-radius:10px;background:linear-gradient(180deg,#1e3a5f,#132238);border:1.5px solid #2c5282;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative}
+.rew.grn{background:linear-gradient(180deg,#1b4d2e,#102b1a);border-color:#2e7d32}
+.rew.pur{background:linear-gradient(180deg,#4a236b,#261138);border-color:#8e24aa}
+.rew.gld{background:linear-gradient(180deg,#5e4914,#2b2108);border-color:#ffb800}
+.rew-top{font-size:10px;font-weight:900;text-transform:uppercase;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rew-ico{font-size:30px}
+.claim-btn{width:100%;padding:4px 0;border:none;border-radius:5px;font-size:10px;font-weight:900;cursor:pointer;background:#ffb800;color:#111}
+.claim-btn.done{background:#00c853;color:#fff}
+.claim-btn.lock{background:rgba(0,0,0,.5);color:#90a4ae}
+.lvl-line{display:flex;gap:8px;align-items:center}
+.lvl-node{width:108px;min-width:108px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:900;color:#90a4ae}
+.lvl-node.cur{color:#fff}
+.buy-lvl{width:20px;height:20px;border-radius:50%;background:#fff;color:#111;border:none;font-weight:900;cursor:pointer;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.item{background:#1a1f29;border:1px solid #2e3646;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.item-ico{font-size:34px}
+.item-name{font-weight:900;font-size:13px}
+.item-sub{font-size:11px;color:#90a4ae}
+.buy-btn{width:100%;padding:8px;border:none;border-radius:8px;font-weight:900;font-size:12px;cursor:pointer;background:#ff2a4b;color:#fff}
+.buy-btn.bc{background:#ffb800;color:#111}
+.wm{position:fixed;bottom:4px;left:10px;font-size:10px;color:rgba(255,255,255,.65);pointer-events:none}
+.toast{position:fixed;top:52px;left:50%;transform:translateX(-50%);background:rgba(15,18,25,.95);border:1px solid #ffb800;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;display:none;z-index:200}
+</style>
+</head>
+<body>
+<div id="loader" class="ov">
+  <div class="box">
+    <h2>FELIX <span style="color:#ff2a4b">RUSSIA</span></h2>
+    <p style="font-size:12px;color:#90a4ae;margin-top:4px">Пакет доната и Black Pass (4.00 ГБ)</p>
+    <div id="dlBox" style="display:none">
+      <div class="bar"><div id="fill" class="fill"></div></div>
+      <div class="meta"><span id="dlGb">0.00 / 4.00 ГБ</span><span id="dlPct">0%</span></div>
+    </div>
+    <button id="btnStartDl" class="btn-dl" type="button">ЗАГРУЗИТЬ 4 ГБ</button>
+  </div>
+</div>
+
